@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наш декабрь · Итоги месяца</title>
+<meta name="description" content="Итоги нашего декабря: 28 дней, 26 829 сообщений и куча интересных фактов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0614">
+<style>
+:root{
+  --bg:#0b0614;
+  --bg2:#160a2a;
+  --pink:#ff6b9d;
+  --pink2:#ff4d8d;
+  --violet:#9d7bff;
+  --violet2:#7c5cff;
+  --gold:#ffd166;
+  --mint:#5eead4;
+  --text:#f6f0ff;
+  --muted:#b7a8d3;
+  --card:rgba(255,255,255,.045);
+  --card2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.09);
+  --radius:28px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font-h:'Unbounded','Segoe UI',system-ui,sans-serif;
+  --font-b:'Manrope','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-b);
+  color:var(--text);
+  background:var(--bg);
+  overflow-x:hidden;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(900px 600px at 12% -5%, rgba(255,77,141,.22), transparent 60%),
+    radial-gradient(900px 700px at 92% 8%, rgba(124,92,255,.24), transparent 60%),
+    radial-gradient(800px 600px at 50% 110%, rgba(255,107,157,.12), transparent 60%),
+    linear-gradient(180deg,#0b0614 0%,#120824 45%,#0b0614 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size:34px 34px;
+  mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;left:0;top:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle, rgba(255,107,157,.13), transparent 65%);
+  transform:translate(-50%,-50%);transition:opacity .4s}
+#progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;
+  background:linear-gradient(90deg,#ff6b9d,#ff4d8d,#9d7bff,#5eead4);
+  box-shadow:0 0 18px rgba(255,107,157,.7);border-radius:0 4px 4px 0}
+
+/* ---------- утилиты ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.grad-text{background:linear-gradient(92deg,#ffd1e8 0%,#ff7aa8 35%,#c4a6ff 75%,#8f6bff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease var(--rd,0s), transform .9s var(--ease) var(--rd,0s)}
+.reveal.in{opacity:1;transform:none}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);margin-bottom:16px}
+.kicker::before{content:"";width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--pink),var(--violet))}
+h2{font-family:var(--font-h);font-weight:800;font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1.12;letter-spacing:-.02em;margin-bottom:18px}
+.lead{color:var(--muted);font-size:clamp(1rem,1.4vw,1.15rem);max-width:680px}
+.section{padding:clamp(70px,9vw,120px) 0;position:relative}
+.card{background-color:rgba(24,13,44,.8);
+  background-image:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 24px 60px -28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.07)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;
+  background:rgba(30,16,56,.68);border:1px solid var(--line);font-weight:700;font-size:13px;
+  letter-spacing:.08em;text-transform:uppercase;color:#ffd6e7}
+.emoji{font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 0 60px;position:relative}
+.hero-inner{display:flex;flex-direction:column;align-items:center;gap:0}
+.hero-title{font-family:var(--font-h);font-weight:900;font-size:clamp(2.6rem,11.5vw,8rem);line-height:.98;letter-spacing:-.04em;margin:26px 0 10px;filter:drop-shadow(0 10px 40px rgba(255,107,157,.25))}
+.hero-sub{font-family:var(--font-h);font-weight:600;font-size:clamp(1.1rem,2.6vw,1.65rem);color:#f3e9ff;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.hero-sub .amp{font-size:.85em;filter:drop-shadow(0 0 14px rgba(255,107,157,.8))}
+.hero-dates{margin-top:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.chat-mock{width:min(540px,100%);margin-top:34px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.msg{display:flex;align-items:flex-end;gap:10px;max-width:92%}
+.msg.right{align-self:flex-end;flex-direction:row-reverse}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-h);font-weight:600;font-size:12px;flex:none;color:#1b0b2a}
+.avatar.b{background:linear-gradient(135deg,#ffb3cf,#ff5c96)}
+.avatar.j{background:linear-gradient(135deg,#cfc0ff,#8b6bff)}
+.bubble{padding:10px 15px 7px;border-radius:18px;background-color:rgba(38,22,70,.88);border:1px solid var(--line);font-weight:600;font-size:15px;line-height:1.35;position:relative}
+.msg.left .bubble{border-bottom-left-radius:6px}
+.msg.right .bubble{border-bottom-right-radius:6px;background-color:rgba(50,31,100,.9);background-image:linear-gradient(150deg,rgba(157,123,255,.3),rgba(124,92,255,.12));border-color:rgba(157,123,255,.35)}
+.bubble .t{display:inline-block;margin-left:10px;font-size:11px;font-weight:600;color:var(--muted);vertical-align:bottom;transform:translateY(1px)}
+.bubble .react{position:absolute;right:-10px;bottom:-12px;background:#1c0f33;border:1px solid rgba(255,107,157,.5);border-radius:999px;padding:1px 7px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.hero-note{margin-top:30px;color:var(--muted);font-size:14.5px;max-width:520px}
+.hero-note b{color:#ffd6e7}
+.scroll-hint{margin-top:34px;display:inline-flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;transition:color .3s}
+.scroll-hint span{font-size:20px;animation:bounce 1.8s infinite;color:var(--pink)}
+.scroll-hint:hover{color:#fff}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* ---------- полоса цифр ---------- */
+.stats-strip{padding:10px 0 30px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{padding:26px 26px 22px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,157,.16),transparent 70%);pointer-events:none}
+.stat:nth-child(even)::after{background:radial-gradient(circle,rgba(157,123,255,.2),transparent 70%)}
+.stat .num{font-family:var(--font-h);font-weight:800;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1;letter-spacing:-.02em;display:block}
+.stat:nth-child(odd) .num{color:#ffc2d9}
+.stat:nth-child(even) .num{color:#d3c4ff}
+.stat .lbl{margin-top:10px;color:var(--muted);font-weight:600;font-size:14.5px}
+
+/* ---------- 01 начало ---------- */
+.start-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.big-date{font-family:var(--font-h);font-weight:900;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1;letter-spacing:-.03em;margin:8px 0 2px}
+.big-date small{display:block;font-family:var(--font-b);font-weight:700;font-size:15px;letter-spacing:.16em;color:var(--muted);margin-bottom:12px;text-transform:uppercase}
+.start-text{color:var(--muted);margin-top:18px;font-size:16.5px;line-height:1.7}
+.start-text b{color:#fff;font-weight:700}
+.chat-card{padding:26px 22px;display:flex;flex-direction:column;gap:11px}
+.chat-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.06em}
+.chat-head b{color:#fff;font-family:var(--font-h);font-weight:600;font-size:14px}
+.chat-card .msg{max-width:100%}
+.fact-inline{margin-top:24px;display:inline-flex;gap:12px;align-items:flex-start;padding:16px 20px;border-radius:20px;background:rgba(255,107,157,.09);border:1px solid rgba(255,107,157,.22);color:#ffe1ec;font-size:15px;line-height:1.55}
+.fact-inline .emoji{font-size:22px;line-height:1.2}
+
+/* ---------- 02 календарь ---------- */
+.chart-card{padding:28px 26px 22px;margin-top:40px}
+.legend{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-bottom:22px;font-weight:700;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+.legend .lb{background:linear-gradient(180deg,#ff8ab5,#ff4d8d)}
+.legend .lj{background:linear-gradient(180deg,#b79cff,#7c5cff)}
+.legend .spacer{flex:1}
+.legend .hint{font-weight:600;font-size:13px;color:#8f7fb0}
+.chart-wrap{position:relative}
+.day-chart{height:300px;display:flex;align-items:flex-end;gap:6px;padding-bottom:0}
+.col{flex:1;height:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start;position:relative;cursor:pointer;min-width:0;border-radius:8px;transition:background .25s}
+.col:hover{background:rgba(255,255,255,.035)}
+.seg{flex:none;width:100%;height:0;transition:height 1s var(--ease);transition-delay:var(--d,0s);opacity:.95}
+.col:hover .seg{filter:brightness(1.18) saturate(1.15)}
+.seg.b{background:linear-gradient(180deg,#ff8ab5,#ff4d8d);border-radius:2px 2px 4px 4px}
+.seg.j{background:linear-gradient(180deg,#b79cff,#7c5cff);border-radius:7px 7px 3px 3px;margin-bottom:1px}
+.on .seg{height:var(--h)}
+.dl{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font-size:10.5px;font-weight:700;color:#8f7fb0;font-variant-numeric:tabular-nums}
+.col:hover .dl{color:#fff}
+.peak{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:#22103f;border:1px solid rgba(255,107,157,.5);color:#ffd6e7;box-shadow:0 6px 18px rgba(0,0,0,.45);pointer-events:none;z-index:2}
+.peak::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:#22103f;border-right:1px solid rgba(255,107,157,.5);border-bottom:1px solid rgba(255,107,157,.5);transform:translateX(-50%) rotate(45deg)}
+.hour-chart{height:230px;display:flex;align-items:flex-end;gap:5px}
+.hcol{flex:1;height:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start;position:relative;cursor:pointer;min-width:0;border-radius:8px;transition:background .25s}
+.hcol:hover{background:rgba(255,255,255,.035)}
+.hcol .seg.b{background:linear-gradient(180deg,#ff8ab5,#ff4d8d);border-radius:2px}
+.hcol .seg.j{background:linear-gradient(180deg,#b79cff,#7c5cff);border-radius:5px 5px 2px 2px;margin-bottom:1px}
+.hcol .dl{bottom:-24px}
+.tip{position:absolute;z-index:10;pointer-events:none;min-width:170px;padding:12px 14px;border-radius:16px;background:rgba(22,10,42,.97);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.6);font-size:13px;display:flex;flex-direction:column;gap:3px;opacity:0;transform:translate(-50%,6px);transition:opacity .18s;visibility:hidden}
+.tip.show{opacity:1;transform:translate(-50%,0);visibility:visible}
+.tip b{font-family:var(--font-h);font-weight:600;font-size:13.5px;margin-bottom:2px}
+.tip-total{color:#fff;font-weight:700}
+.tip-row{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600}
+.tip-row i{width:9px;height:9px;border-radius:3px;flex:none}
+.chart-foot{margin-top:38px;display:flex;flex-wrap:wrap;gap:10px}
+.chart-foot span{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid var(--line);font-size:13.5px;font-weight:600;color:#e7dcff}
+.chart-foot b{color:#ffc2d9}
+
+/* ---------- 04 голоса ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:38px}
+.person{padding:30px 28px;position:relative;overflow:hidden}
+.person.b{background-image:linear-gradient(160deg,rgba(255,107,157,.2),rgba(255,255,255,.02) 55%)}
+.person.j{background-image:linear-gradient(160deg,rgba(157,123,255,.22),rgba(255,255,255,.02) 55%)}
+.person-top{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.person-top .avatar{width:52px;height:52px;font-size:19px}
+.person-top h3{font-family:var(--font-h);font-weight:800;font-size:1.35rem;line-height:1.1}
+.person-top small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:3px}
+.you{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 10px;border-radius:999px;font-family:var(--font-b);font-size:12px;font-weight:800;letter-spacing:.04em;background:linear-gradient(135deg,#ff8ab5,#ff4d8d);color:#2a0a1c;transform:translateY(-2px)}
+.person .big{font-family:var(--font-h);font-weight:800;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1;letter-spacing:-.02em}
+.person.b .big{color:#ffc2d9}
+.person.j .big{color:#d6c8ff}
+.person .big-sub{color:var(--muted);font-weight:600;margin-top:6px;margin-bottom:20px}
+.person ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.person li{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:#e9dfff;line-height:1.45}
+.person li .ico{flex:none;font-size:18px;line-height:1.35}
+.person li b{color:#fff}
+.split{margin-top:22px}
+.split-bar{height:16px;border-radius:999px;overflow:hidden;display:flex;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.split-bar i{display:block;height:100%;width:0;transition:width 1.4s var(--ease)}
+.split-bar .pb{background:linear-gradient(90deg,#ff8ab5,#ff4d8d)}
+.split-bar .pj{background:linear-gradient(90deg,#8f6bff,#b79cff)}
+.split.on .split-bar .pb{width:54.44%}
+.split.on .split-bar .pj{width:45.56%}
+.split-note{display:flex;justify-content:space-between;margin-top:10px;font-weight:700;font-size:13.5px;color:var(--muted)}
+.split-note b{color:#ffc2d9}
+.split-note b:last-child{color:#d6c8ff}
+
+/* ---------- 05 слова ---------- */
+.cloud{padding:34px 30px;margin-top:38px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;justify-content:center;line-height:1.25}
+.word{font-family:var(--font-h);font-weight:600;letter-spacing:-.02em;cursor:default;transition:transform .25s var(--ease), text-shadow .25s, color .25s;position:relative}
+.word:hover{transform:scale(1.08) translateY(-2px);text-shadow:0 0 24px currentColor}
+.w-pink{color:#ff9cc0}.w-violet{color:#c0adff}.w-mint{color:#9af2e2}.w-gold{color:#ffe08a}.w-soft{color:#f1e8ff}.w-dim{color:#b7a8d3}
+.cn{font-family:var(--font-b);font-weight:800;font-size:max(11px,.27em);color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:.2em .55em;margin-left:.4em;vertical-align:super;letter-spacing:0;line-height:1;display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums;transition:background .25s}
+.word:hover .cn{background:rgba(255,255,255,.28)}
+.facts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.fact{padding:24px;display:flex;flex-direction:column;gap:8px}
+.fact .f-emoji{font-size:28px;line-height:1}
+.fact .f-title{font-family:var(--font-h);font-weight:800;font-size:1.05rem;line-height:1.3}
+.fact p{color:var(--muted);font-size:14.5px;line-height:1.6}
+.fact p b{color:#fff}
+.fact.hl-pink{border-color:rgba(255,107,157,.35);background-image:linear-gradient(155deg,rgba(255,107,157,.18),rgba(255,255,255,.02))}
+.fact.hl-violet{border-color:rgba(157,123,255,.35);background-image:linear-gradient(155deg,rgba(157,123,255,.2),rgba(255,255,255,.02))}
+
+/* ---------- 06 реакции ---------- */
+.react-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:38px}
+.react{padding:24px 12px 20px;text-align:center;transition:transform .3s var(--ease), border-color .3s}
+.react:hover{transform:translateY(-6px);border-color:rgba(255,107,157,.45)}
+.react .re{font-size:34px;line-height:1;display:block;filter:drop-shadow(0 6px 16px rgba(255,107,157,.35))}
+.react .rn{font-family:var(--font-h);font-weight:800;font-size:1.25rem;margin-top:12px;display:block}
+.react .rl{color:var(--muted);font-size:12.5px;font-weight:600;margin-top:4px;display:block}
+.stickers-row{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:18px}
+.stick-card{padding:28px}
+.stick-card h3{font-family:var(--font-h);font-weight:800;font-size:1.25rem;margin-bottom:6px}
+.stick-card .sub{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+.stick-card .huge{font-family:var(--font-h);font-weight:900;font-size:clamp(3rem,7vw,4.8rem);line-height:1;letter-spacing:-.03em}
+.stick-card .huge small{font-family:var(--font-b);font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:700;font-size:14px}
+.chip .e{font-size:19px;line-height:1}
+.chip small{color:var(--muted);font-weight:700}
+.chip.pinkc{border-color:rgba(255,107,157,.3)}
+.chip.violetc{border-color:rgba(157,123,255,.3)}
+.media-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+.media-item{padding:16px 16px;border-radius:20px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+.media-item .mn{font-family:var(--font-h);font-weight:800;font-size:1.6rem;line-height:1}
+.media-item .ml{color:var(--muted);font-size:13px;font-weight:600;margin-top:5px}
+.media-item.hl{grid-column:1/-1;display:flex;align-items:center;gap:16px}
+.media-item.hl .mn{font-size:2rem;color:#ffc2d9}
+.react-note{margin-top:18px;color:var(--muted);font-size:15px;line-height:1.65}
+.react-note b{color:#fff}
+
+/* ---------- 07 рекорды ---------- */
+.records{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:38px}
+.rec{padding:28px 26px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;min-height:180px}
+.rec .r-ico{font-size:24px;line-height:1}
+.rec .r-val{font-family:var(--font-h);font-weight:900;font-size:clamp(2rem,4.2vw,3rem);line-height:1;letter-spacing:-.03em;background:linear-gradient(92deg,#ffd1e8,#ff7aa8 45%,#c4a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rec .r-title{font-weight:800;font-size:15.5px;color:#fff;margin-top:2px}
+.rec .r-desc{color:var(--muted);font-size:14px;line-height:1.55}
+.rec .r-desc b{color:#ffe1ec}
+.rec.w3{grid-column:span 3}
+.rec.w2{grid-column:span 2}
+.rec.quote{background-image:linear-gradient(155deg,rgba(255,107,157,.18),rgba(157,123,255,.1))}
+.rec .mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.rec .mini span{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:#e9dfff}
+
+/* ---------- finale ---------- */
+.finale{padding:clamp(80px,11vw,150px) 0 70px;text-align:center;position:relative}
+.finale h2{font-size:clamp(2.3rem,6.5vw,5rem);font-weight:900;letter-spacing:-.03em;margin-bottom:14px}
+.finale .lead{margin:0 auto}
+.last-msg{display:inline-flex;align-items:flex-end;gap:10px;margin-top:34px}
+.last-msg .bubble{font-size:16px}
+.finale-line{margin-top:42px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.finale-line span{padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid var(--line);font-weight:700;font-size:14px;color:#eadfff}
+.finale-line b{color:#ffc2d9}
+.heartbeat{font-size:44px;display:inline-block;margin-top:36px;animation:beat 1.6s infinite;filter:drop-shadow(0 0 24px rgba(255,107,157,.7))}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.12)}}
+
+/* ---------- с новым годом ---------- */
+.ny{position:relative;overflow:hidden;margin:46px auto 0;max-width:760px;padding:46px 26px 38px;border-radius:36px;border:1px solid rgba(255,255,255,.13);
+  background-color:rgba(24,13,44,.84);
+  background-image:radial-gradient(520px 240px at 50% -10%, rgba(94,234,212,.18), transparent 70%),radial-gradient(420px 240px at 88% 112%, rgba(255,107,157,.18), transparent 70%),radial-gradient(420px 240px at 8% 112%, rgba(157,123,255,.22), transparent 70%),linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  box-shadow:0 26px 70px -30px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.08)}
+.ny::before{content:"";position:absolute;left:12%;right:12%;top:0;height:2px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,#ffd166,#ff6b9d,#9d7bff,#5eead4,#ffd166,transparent);opacity:.9;z-index:2}
+.ny-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ny-snow i{position:absolute;top:-30px;font-style:normal;line-height:1;color:#fff;animation:snow linear infinite;will-change:transform}
+@keyframes snow{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(22px,780px,0) rotate(200deg)}}
+.ny-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.ny-label{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(255,209,102,.11);border:1px solid rgba(255,209,102,.32);color:#ffe3a3;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.ny-title{font-family:var(--font-h);font-weight:900;font-size:clamp(1.55rem,4.4vw,2.9rem);line-height:1.15;letter-spacing:-.02em;margin:18px 0 12px}
+.ny-text{color:var(--muted);font-size:clamp(14.5px,1.5vw,16.5px);max-width:540px;line-height:1.65}
+.ny-text b{color:#ffe3a3}
+.ny-cap{margin-top:24px;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ffe3a3;opacity:.9}
+.ny-count{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;max-width:100%}
+.ny-cell{min-width:82px;padding:12px 8px 10px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:3px}
+.ny-cell b{font-family:var(--font-h);font-weight:800;font-size:clamp(1.45rem,3.6vw,2rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.ny-cell span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ny-sep{font-family:var(--font-h);font-style:normal;color:rgba(255,255,255,.35);font-weight:800;font-size:1.4rem;transform:translateY(-4px)}
+.ny-done{font-family:var(--font-h);font-weight:900;font-size:clamp(1.2rem,3.4vw,1.9rem);padding:16px 26px;border-radius:22px;background:linear-gradient(135deg,rgba(255,107,157,.24),rgba(157,123,255,.24));border:1px solid rgba(255,255,255,.16);color:#fff;margin-top:4px;text-align:center}
+.ny-sign{margin-top:28px;font-weight:700;font-size:15px;color:#ffd6e7}
+
+footer{padding:28px 0 40px;text-align:center;color:#8f7fb0;font-size:13.5px;font-weight:600;border-top:1px solid rgba(255,255,255,.06)}
+
+/* ---------- адаптив ---------- */
+@media (max-width:960px){
+  .start-grid{grid-template-columns:1fr;gap:30px}
+  .duo{grid-template-columns:1fr}
+  .facts-grid{grid-template-columns:repeat(2,1fr)}
+  .stickers-row{grid-template-columns:1fr}
+  .react-grid{grid-template-columns:repeat(3,1fr)}
+  .rec.w3,.rec.w2{grid-column:span 3}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  body::after{display:none}
+  .section{padding:64px 0}
+  .hero{padding:70px 0 50px}
+  .badge{font-size:11.5px;padding:9px 14px;letter-spacing:.06em}
+  .hero-sub{gap:10px}
+  .hero-dates{font-size:14px}
+  .chat-mock{margin-top:28px;gap:8px}
+  .chat-mock .msg{max-width:100%}
+  .bubble{font-size:14px;padding:9px 13px 6px}
+  .bubble .t{margin-left:8px;font-size:10.5px}
+  .avatar{width:30px;height:30px;font-size:11px}
+  .hero-note{font-size:13.5px;margin-top:24px}
+  .scroll-hint{margin-top:26px}
+  .stats-strip{padding:4px 0 18px}
+  .stats-grid{gap:12px}
+  .stat{padding:18px 16px 16px;border-radius:22px}
+  .stat .num{font-size:clamp(1.35rem,6.4vw,1.9rem);white-space:nowrap}
+  .stat .lbl{font-size:13px;margin-top:8px}
+  .start-text{font-size:15.5px}
+  .chat-card{padding:20px 14px}
+  .chat-head{font-size:12px}
+  .day-chart{height:230px;gap:3px}
+  .hour-chart{height:170px;gap:3px}
+  .dl{font-size:9px;bottom:-22px}
+  .dl.opt{display:none}
+  .peak{font-size:10px;padding:3px 7px}
+  .chart-card{padding:20px 14px 16px}
+  .chart-foot{margin-top:34px;gap:8px}
+  .chart-foot span{font-size:12.5px;padding:7px 12px}
+  .facts-grid{grid-template-columns:1fr}
+  .fact{padding:20px}
+  .react-grid{grid-template-columns:repeat(3,1fr);gap:10px}
+  .react{padding:18px 8px 14px;border-radius:20px}
+  .react .re{font-size:26px}
+  .react .rn{font-size:1.05rem}
+  .react .rl{font-size:11.5px}
+  .stick-card{padding:22px 18px}
+  .stick-card .huge{font-size:clamp(2.6rem,13vw,4rem)}
+  .media-grid{gap:10px}
+  .media-item{padding:14px}
+  .records{gap:12px}
+  .rec{padding:22px 20px;min-height:0}
+  .rec.w3,.rec.w2{grid-column:span 6}
+  .legend{gap:16px;margin-bottom:18px}
+  .legend .hint{display:none}
+  .cloud{padding:22px 14px;gap:6px 12px}
+  .tip{min-width:150px;padding:10px 12px;font-size:12.5px}
+  .finale{padding:70px 0 50px}
+  .finale-line{gap:8px}
+  .finale-line span{padding:9px 14px;font-size:13.5px}
+  .ny{margin-top:34px;padding:36px 16px 30px;border-radius:28px}
+  .ny-label{font-size:10.5px;padding:7px 12px;letter-spacing:.1em}
+  .ny-count{gap:5px;width:100%}
+  .ny-cell{min-width:0;flex:1 1 0;padding:10px 4px 8px;border-radius:16px}
+  .ny-cell span{font-size:10px;letter-spacing:.08em}
+  .ny-sep{display:none}
+  .ny-sign{margin-top:22px;font-size:14px}
+  .ny-done{width:100%;padding:14px 12px}
+  #glow{display:none}
+}
+@media (max-width:360px){
+  .stat{padding:15px 12px 14px}
+  .stat .num{font-size:1.3rem}
+  .stat .lbl{font-size:12.5px}
+  .bubble{font-size:13.5px;padding:8px 11px 5px}
+  .avatar{width:27px;height:27px;font-size:10.5px}
+  .hero-title{font-size:2.35rem}
+  .big-date{font-size:2.3rem}
+  .react{padding:15px 5px 12px}
+  .react .rn{font-size:.98rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="badge reveal">✨ итоги нашего месяца · декабрь 2026</div>
+    <h1 class="hero-title reveal" style="--rd:.08s">Наш <span class="grad-text">декабрь</span></h1>
+    <p class="hero-sub reveal" style="--rd:.16s">Белочка <span class="amp emoji">💗</span> Жена<span class="emoji">💞</span></p>
+    <p class="hero-dates reveal" style="--rd:.22s">28 дней · 4 декабря — 31 декабря 2026</p>
+
+    <div class="chat-mock reveal" style="--rd:.3s">
+      <div class="msg left">
+        <div class="avatar b">Б</div>
+        <div class="bubble">Привет чикенбургер<span class="t">16:50</span></div>
+      </div>
+      <div class="msg right">
+        <div class="avatar j">Ж</div>
+        <div class="bubble">привет чикенбургер<span class="t">16:50</span></div>
+      </div>
+      <div class="msg right">
+        <div class="avatar j">Ж</div>
+        <div class="bubble">пошли кушать чикенбургер<span class="t">16:51</span></div>
+      </div>
+      <div class="msg left">
+        <div class="avatar b">Б</div>
+        <div class="bubble">Пашлиии<span class="t">16:51</span><span class="react emoji">🍕</span></div>
+      </div>
+    </div>
+
+    <p class="hero-note reveal" style="--rd:.4s">Всё началось <b>4 декабря 2026 в 16:50:07</b> — с фразы, которая теперь навсегда ваша 😄</p>
+    <a href="#stats" class="scroll-hint reveal" style="--rd:.5s">листай вниз <span>↓</span></a>
+  </div>
+</header>
+
+<!-- ================= ЦИФРЫ ================= -->
+<section class="stats-strip" id="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat card reveal"><span class="num" data-to="28">0</span><span class="lbl">дней вместе в декабре</span></div>
+      <div class="stat card reveal" style="--rd:.06s"><span class="num" data-to="26829">0</span><span class="lbl">сообщений — и это только начало</span></div>
+      <div class="stat card reveal" style="--rd:.12s"><span class="num" data-to="958">0</span><span class="lbl">сообщений в среднем в день</span></div>
+      <div class="stat card reveal" style="--rd:.18s"><span class="num" data-to="4590">0</span><span class="lbl">стикеров — каждое 6-е сообщение</span></div>
+      <div class="stat card reveal" style="--rd:.24s"><span class="num" data-to="17653">0</span><span class="lbl">реакций поставлено друг другу</span></div>
+      <div class="stat card reveal" style="--rd:.3s"><span class="num" data-to="9867">0</span><span class="lbl">уникальных слов в вашем языке</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+<!-- ================= 01 НАЧАЛО ================= -->
+<section class="section" id="start">
+  <div class="wrap">
+    <div class="start-grid">
+      <div>
+        <div class="kicker reveal">01 · как всё началось</div>
+        <div class="big-date reveal" style="--rd:.05s"><small>точка отсчёта</small>4 декабря 2026</div>
+        <h2 class="reveal" style="--rd:.1s">«Привет <span class="grad-text">чикенбургер</span>»</h2>
+        <p class="start-text reveal" style="--rd:.15s">
+          В <b>16:50:07</b> Белочка написала первое сообщение — и уже через 51 секунду оно вернулось эхом.
+          Ещё через 11 секунд прозвучало «пошли кушать чикенбургер», а ещё через 48 секунд — решительное
+          <b>«Пашлиии»</b>. С этого момента чат не замолкал 28 дней подряд.
+        </p>
+        <p class="start-text reveal" style="--rd:.2s">
+          Забавно: за весь месяц слово «чикенбургер» встречается всего <b>5 раз</b> — но именно с него всё началось.
+        </p>
+        <div class="fact-inline reveal" style="--rd:.25s">
+          <span class="emoji">🍔</span>
+          <span>Первое сообщение — «Привет чикенбургер» · 4 декабря 2026, 16:50:07.<br>Слово «чикенбургер» за месяц — 5 раз. Легендарное.</span>
+        </div>
+      </div>
+
+      <div class="chat-card card reveal" style="--rd:.2s">
+        <div class="chat-head"><b>Белочка 💗 Жена💞</b><span>4 декабря · начало</span></div>
+        <div class="msg left">
+          <div class="avatar b">Б</div>
+          <div class="bubble">Привет чикенбургер<span class="t">16:50:07</span></div>
+        </div>
+        <div class="msg right">
+          <div class="avatar j">Ж</div>
+          <div class="bubble">привет чикенбургер<span class="t">16:50:58</span></div>
+        </div>
+        <div class="msg right">
+          <div class="avatar j">Ж</div>
+          <div class="bubble">пошли кушать чикенбургер<span class="t">16:51:09</span></div>
+        </div>
+        <div class="msg left">
+          <div class="avatar b">Б</div>
+          <div class="bubble">Пашлиии<span class="t">16:51:57</span><span class="react emoji">❤</span></div>
+        </div>
+        <div class="msg left">
+          <div class="avatar b">Б</div>
+          <div class="bubble emoji" style="font-size:26px;padding:8px 14px 4px">🍕<span class="t">16:52</span></div>
+        </div>
+        <div class="msg right">
+          <div class="avatar j">Ж</div>
+          <div class="bubble">о пушин<span class="t">16:52:06</span><span class="react emoji">❤</span></div>
+        </div>
+        <div class="msg right">
+          <div class="avatar j">Ж</div>
+          <div class="bubble">ты крутой<span class="t">16:52:10</span><span class="react emoji">❤</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 КАЛЕНДАРЬ ================= -->
+<section class="section" id="calendar">
+  <div class="wrap">
+    <div class="kicker reveal">02 · календарь декабря</div>
+    <h2 class="reveal" style="--rd:.05s">28 дней, <span class="grad-text">26 829</span> сообщений</h2>
+    <p class="lead reveal" style="--rd:.1s">Каждая палочка — один день. Розовый — Белочка, сиреневый — Жена💞. Наведи на любой столбик, чтобы узнать, что происходило в тот день.</p>
+
+    <div class="chart-card card reveal" style="--rd:.15s">
+      <div class="legend">
+        <span><i class="lb"></i>Белочка</span>
+        <span><i class="lj"></i>Жена💞</span>
+        <span class="spacer"></span>
+        <span class="hint">наведи на столбик ✨</span>
+      </div>
+      <div class="chart-wrap" id="dayWrap">
+        <div class="day-chart" id="dayChart"></div>
+        <div class="tip" id="dayTip"></div>
+      </div>
+      <div class="chart-foot">
+        <span>🔥 Рекорд — <b>26 декабря: 1 773 сообщения</b></span>
+        <span>🥈 8 декабря — 1 704</span>
+        <span>🥉 28 декабря — 1 612</span>
+        <span>😴 Тише всего — 31 декабря, 117 сообщений</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 СУТКИ ================= -->
+<section class="section" id="hours">
+  <div class="wrap">
+    <div class="kicker reveal">03 · наши сутки</div>
+    <h2 class="reveal" style="--rd:.05s">Любимый час — <span class="grad-text">20:00</span></h2>
+    <p class="lead reveal" style="--rd:.1s">В это время вы пишете друг другу чаще всего — 3 761 сообщение за месяц. А вот в 04:00 утра за весь декабрь случилось лишь два сообщения.</p>
+
+    <div class="chart-card card reveal" style="--rd:.15s">
+      <div class="legend">
+        <span><i class="lb"></i>Белочка</span>
+        <span><i class="lj"></i>Жена💞</span>
+      </div>
+      <div class="chart-wrap" id="hourWrap">
+        <div class="hour-chart" id="hourChart"></div>
+        <div class="tip" id="hourTip"></div>
+      </div>
+      <div class="chart-foot">
+        <span>🌙 С 00:00 до 06:00 — всего <b>108 сообщений</b></span>
+        <span>☀️ Самый тихий час — <b>04:00, 2 сообщения</b></span>
+        <span>🌆 Вечер 19:00–22:00 — <b>12 421 сообщение</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 ДВА ГОЛОСА ================= -->
+<section class="section" id="voices">
+  <div class="wrap">
+    <div class="kicker reveal">04 · два голоса</div>
+    <h2 class="reveal" style="--rd:.05s">Кто и сколько <span class="grad-text">писал</span></h2>
+    <p class="lead reveal" style="--rd:.1s">Белочка чуть чаще держит телефон в руках, зато Жена💞 — королева видеосообщений и редактуры.</p>
+
+    <div class="duo">
+      <div class="person b card reveal">
+        <div class="person-top">
+          <div class="avatar b">Б</div>
+          <div><h3>Белочка <span class="you">ты</span></h3><small>14 605 сообщений · 54,4%</small></div>
+        </div>
+        <div class="big">14 605</div>
+        <div class="big-sub">сообщений — больше половины всего чата</div>
+        <ul>
+          <li><span class="ico emoji">🖼</span><span><b>3 496 стикеров</b> — любимый 😋 (402 раза)</span></li>
+          <li><span class="ico emoji">💬</span><span><b>6 703</b> «догоняющих» сообщения подряд — пишет вдогонку чаще всех</span></li>
+          <li><span class="ico emoji">❤️‍🔥</span><span>Получает <b>8 358 огоньков</b> — почти все ❤️‍🔥 чата адресованы тебе</span></li>
+          <li><span class="ico emoji">✏️</span><span>Редактирует <b>58,7%</b> своих сообщений</span></li>
+          <li><span class="ico emoji">🌙</span><span>Закрывает вечер в <b>26 из 28</b> дней — последнее слово обычно твоё</span></li>
+        </ul>
+      </div>
+
+      <div class="person j card reveal" style="--rd:.1s">
+        <div class="person-top">
+          <div class="avatar j">Ж</div>
+          <div><h3>Жена💞</h3><small>12 224 сообщения · 45,6%</small></div>
+        </div>
+        <div class="big">12 224</div>
+        <div class="big-sub">сообщения — и 100 из 103 видеосообщений</div>
+        <ul>
+          <li><span class="ico emoji">🎥</span><span><b>100 видеосообщений</b> из 103 — почти все кружочки в чате её</span></li>
+          <li><span class="ico emoji">😡</span><span>Все <b>77 «злюсь»</b> — её. И 16 из 19 «прости» — тоже её</span></li>
+          <li><span class="ico emoji">💘</span><span>Получает <b>7 246 💘</b> и 1 776 ❤️ — главный адресат сердечек</span></li>
+          <li><span class="ico emoji">✏️</span><span>Редактирует <b>75,9%</b> своих сообщений — три четверти!</span></li>
+          <li><span class="ico emoji">🌅</span><span>Начинает утро в <b>21 из 28</b> дней — обычно первое «доброе утречко» от неё</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="split reveal" id="split">
+      <div class="split-bar"><i class="pb"></i><i class="pj"></i></div>
+      <div class="split-note"><b>Белочка · 54,4%</b><span>26 829 сообщений на двоих</span><b>45,6% · Жена💞</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 СЛОВА ================= -->
+<section class="section" id="words">
+  <div class="wrap">
+    <div class="kicker reveal">05 · ваш язык</div>
+    <h2 class="reveal" style="--rd:.05s">Слова, которые понятны <span class="grad-text">только вам</span></h2>
+    <p class="lead reveal" style="--rd:.1s">60 702 слова за месяц, и 9 867 из них — уникальные. Чем больше слово на картинке, тем чаще оно звучало.</p>
+
+    <div class="cloud card reveal" id="cloud" style="--rd:.15s"></div>
+
+    <div class="facts-grid">
+      <div class="fact card hl-pink reveal">
+        <span class="f-emoji emoji">💗</span>
+        <div class="f-title">«Люблю» — 292 раза</div>
+        <p>И почти идеальная ничья: <b>147 раз</b> от Белочки и <b>145</b> от Жены💞. А «люблю тебя» целиком — 26 раз.</p>
+      </div>
+      <div class="fact card hl-violet reveal" style="--rd:.06s">
+        <span class="f-emoji emoji">😡</span>
+        <div class="f-title">«Злюсь» — 77 раз</div>
+        <p>Все 77 — от Жены💞. Рядом: <b>16 «прости»</b> из 19 и <b>16 «скучаю»</b> из 20 — тоже её.</p>
+      </div>
+      <div class="fact card hl-pink reveal" style="--rd:.12s">
+        <span class="f-emoji emoji">🌷</span>
+        <div class="f-title">«Милая» — 255 раз</div>
+        <p>Из них <b>252</b> — от Белочки. Ещё «умница» — 94 раза, «солнышко» — 36, «красивая» — 22.</p>
+      </div>
+      <div class="fact card reveal" style="--rd:.06s">
+        <span class="f-emoji emoji">👩‍❤️‍👨</span>
+        <div class="f-title">«Муж» и «жена»</div>
+        <p>«Муж» звучало <b>165 раз</b> (135 — от Жены💞), «жена» — <b>162 раза</b> (150 — от Белочки). Всё честно.</p>
+      </div>
+      <div class="fact card reveal" style="--rd:.12s">
+        <span class="f-emoji emoji">✍️</span>
+        <div class="f-title">«Ти» вместо «ты»</div>
+        <p>Так вы пишете постоянно: <b>«ти» — 1 758 раз</b>, «тя» — 144, «ня» — 823. Фирменный стиль чата.</p>
+      </div>
+      <div class="fact card reveal" style="--rd:.18s">
+        <span class="f-emoji emoji">🌙</span>
+        <div class="f-title">«Спокойной ночи» — 0 раз</div>
+        <p>Серьёзно, ни разу. Зато <b>«доброе утречко» — 5 раз</b>, и прощаются вы коротким «до» — 284 раза.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 РЕАКЦИИ И СТИКЕРЫ ================= -->
+<section class="section" id="reactions">
+  <div class="wrap">
+    <div class="kicker reveal">06 · сердечки и стикеры</div>
+    <h2 class="reveal" style="--rd:.05s">Сердечки <span class="grad-text">вместо слов</span></h2>
+    <p class="lead reveal" style="--rd:.1s">17 653 реакции за месяц. Белочке чаще всего ставят ❤️‍🔥, а Жене💞 — 💘 и ❤️.</p>
+
+    <div class="react-grid">
+      <div class="react card reveal"><span class="re emoji">❤️‍🔥</span><span class="rn">8 364</span><span class="rl">огонь любви</span></div>
+      <div class="react card reveal" style="--rd:.05s"><span class="re emoji">💘</span><span class="rn">7 259</span><span class="rl">сердце со стрелой</span></div>
+      <div class="react card reveal" style="--rd:.1s"><span class="re emoji">❤️</span><span class="rn">1 783</span><span class="rl">просто любовь</span></div>
+      <div class="react card reveal" style="--rd:.15s"><span class="re emoji">😢</span><span class="rn">202</span><span class="rl">слёзки</span></div>
+      <div class="react card reveal" style="--rd:.2s"><span class="re emoji">😱</span><span class="rn">22</span><span class="rl">шок</span></div>
+      <div class="react card reveal" style="--rd:.25s"><span class="re emoji">🤬</span><span class="rn">10</span><span class="rl">ругательства</span></div>
+    </div>
+
+    <div class="stickers-row">
+      <div class="stick-card card reveal">
+        <div class="huge">4 590<small>стикеров</small></div>
+        <div class="sub" style="margin-top:10px">Каждое шестое сообщение в чате — это стикер 🖼</div>
+        <div style="color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:14px">Любимые стикеры Белочки</div>
+        <div class="chips">
+          <span class="chip pinkc"><span class="e emoji">😋</span>402</span>
+          <span class="chip pinkc"><span class="e emoji">❤️</span>295</span>
+          <span class="chip pinkc"><span class="e emoji">😇</span>288</span>
+          <span class="chip pinkc"><span class="e emoji">😎</span>220</span>
+          <span class="chip pinkc"><span class="e emoji">☺️</span>219</span>
+          <span class="chip pinkc"><span class="e emoji">🌟</span>161</span>
+          <span class="chip pinkc"><span class="e emoji">🥰</span>158</span>
+        </div>
+        <div style="color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:22px">Любимые стикеры Жены💞</div>
+        <div class="chips">
+          <span class="chip violetc"><span class="e emoji">❤️‍🔥</span>84</span>
+          <span class="chip violetc"><span class="e emoji">🙁</span>76</span>
+          <span class="chip violetc"><span class="e emoji">🙂</span>57</span>
+          <span class="chip violetc"><span class="e emoji">🥰</span>51</span>
+          <span class="chip violetc"><span class="e emoji">⚫️</span>48</span>
+          <span class="chip violetc"><span class="e emoji">🔥</span>47</span>
+          <span class="chip violetc"><span class="e emoji">❤️</span>47</span>
+        </div>
+      </div>
+
+      <div class="stick-card card reveal" style="--rd:.1s">
+        <h3>А ещё вы отправляли</h3>
+        <div class="sub">не только текст и стикеры</div>
+        <div class="media-grid">
+          <div class="media-item hl">
+            <span class="mn">103</span>
+            <div><div style="font-weight:800">видеосообщения-кружочки</div><div class="ml">100 из 103 — от Жены💞 🎥</div></div>
+          </div>
+          <div class="media-item"><span class="mn">77</span><div class="ml">гифок и анимаций</div></div>
+          <div class="media-item"><span class="mn">51</span><div class="ml">голосовое сообщение</div></div>
+          <div class="media-item"><span class="mn">46</span><div class="ml">видеофайлов</div></div>
+          <div class="media-item"><span class="mn">4 178</span><div class="ml">ответов на конкретные сообщения</div></div>
+        </div>
+        <p class="react-note" style="margin-top:20px">И <b>17 859 правок</b>: вы редактировали примерно <b>два из трёх</b> сообщений. Жена💞 — 75,9% своих, Белочка — 58,7%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 РЕКОРДЫ ================= -->
+<section class="section" id="records">
+  <div class="wrap">
+    <div class="kicker reveal">07 · наши рекорды</div>
+    <h2 class="reveal" style="--rd:.05s">Личные <span class="grad-text">рекорды</span></h2>
+    <p class="lead reveal" style="--rd:.1s">Самые громкие, самые длинные и самые тихие моменты декабря.</p>
+
+    <div class="records">
+      <div class="rec card w3 quote reveal">
+        <span class="r-ico emoji">🏆</span>
+        <span class="r-val">1 773</span>
+        <div class="r-title">сообщения за день — 26 декабря</div>
+        <div class="r-desc">Самый длинный день в чате: <b>954</b> от Белочки и <b>819</b> от Жены💞. На втором месте — 8 декабря (1 704), на третьем — 28 декабря (1 612).</div>
+      </div>
+
+      <div class="rec card w3 reveal" style="--rd:.06s">
+        <span class="r-ico emoji">⚡</span>
+        <span class="r-val">25</span>
+        <div class="r-title">сообщений за одну минуту</div>
+        <div class="r-desc">Самая жаркая минута — <b>8 декабря, 18:52</b>. Ещё один спринт — 19 декабря, 18:14 (24 сообщения), и 13 декабря, 19:44 (22).</div>
+        <div class="mini"><span>8 дек · 18:52 — 25</span><span>19 дек · 18:14 — 24</span><span>13 дек · 19:44 — 22</span></div>
+      </div>
+
+      <div class="rec card w2 quote reveal">
+        <span class="r-ico emoji">🤫</span>
+        <span class="r-val">10,7 ч</span>
+        <div class="r-title">самое долгое молчание</div>
+        <div class="r-desc">С 19 декабря, 22:18, до 20 декабря, 09:03. Тишину прервало сообщение: <b>«солнце я скучаю»</b>.</div>
+      </div>
+
+      <div class="rec card w2 reveal" style="--rd:.06s">
+        <span class="r-ico emoji">💨</span>
+        <span class="r-val">7 сек</span>
+        <div class="r-title">медиана ответа</div>
+        <div class="r-desc">Белочка отвечает в среднем за <b>7 секунд</b>, Жена💞 — за <b>8</b>. Это быстрее, чем закипает чайник.</div>
+      </div>
+
+      <div class="rec card w2 reveal" style="--rd:.12s">
+        <span class="r-ico emoji">💌</span>
+        <span class="r-val">1 087</span>
+        <div class="r-title">символов в самом длинном сообщении</div>
+        <div class="r-desc">Целый список эпитетов: <b>«Ты мая любимая, милая, добрая, нежная, ласковая, тёплая, светлая, солнечная…»</b></div>
+      </div>
+
+      <div class="rec card w3 reveal">
+        <span class="r-ico emoji">🌅</span>
+        <span class="r-val">21 из 28</span>
+        <div class="r-title">утренних дней начинает Жена💞</div>
+        <div class="r-desc">Зато <b>26 из 28</b> вечеров последней пишет Белочка. Утро — её, ночь — твоя.</div>
+      </div>
+
+      <div class="rec card w3 reveal" style="--rd:.06s">
+        <span class="r-ico emoji">✏️</span>
+        <span class="r-val">17 859</span>
+        <div class="r-title">отредактированных сообщений</div>
+        <div class="r-desc">Примерно <b>два из трёх</b> сообщений в чате хоть раз, да исправлялись. У Жены💞 — 75,9% сообщений, у Белочки — 58,7%.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ФИНАЛ ================= -->
+<section class="finale" id="finale">
+  <div class="wrap">
+    <div class="kicker reveal" style="justify-content:center">08 · и это только начало</div>
+    <h2 class="reveal" style="--rd:.05s">Наш декабрь — <span class="grad-text">это только начало</span></h2>
+    <p class="lead reveal" style="--rd:.1s">Даже в последние дни месяца вы не переставали писать: 30 декабря — 182 сообщения, 31 декабря — 117. Последнее сообщение декабря — «и я тя лю».</p>
+
+    <div class="last-msg reveal" style="--rd:.15s">
+      <div class="avatar j">Ж</div>
+      <div class="bubble">и я тя лю<span class="t">31 дек · 15:28</span><span class="react emoji">💞</span></div>
+    </div>
+
+    <div class="finale-line reveal" style="--rd:.2s">
+      <span><b>28</b> дней</span>
+      <span><b>26 829</b> сообщений</span>
+      <span><b>4 590</b> стикеров</span>
+      <span><b>17 653</b> реакции</span>
+      <span><b>∞</b> впереди</span>
+    </div>
+
+    <div class="heartbeat emoji reveal" style="--rd:.25s">💞</div>
+
+    <div class="ny reveal" id="ny" style="--rd:.3s">
+      <div class="ny-snow" id="nySnow" aria-hidden="true"></div>
+      <div class="ny-inner">
+        <div class="ny-label" id="nyLabel">🎄 уже совсем скоро</div>
+        <h3 class="ny-title" id="nyTitle">С&nbsp;наступающим Новым годом, <span class="grad-text">милая</span>!</h3>
+        <p class="ny-text" id="nyText">Пусть следующий год будет таким же тёплым, светлым и полным «люблю» — как наш декабрь.</p>
+        <div class="ny-cap" id="nyCap">до Нового года осталось</div>
+        <div class="ny-count" id="nyCount">
+          <div class="ny-cell"><b id="nyD">00</b><span id="nyDl">дней</span></div>
+          <i class="ny-sep">:</i>
+          <div class="ny-cell"><b id="nyH">00</b><span id="nyHl">часов</span></div>
+          <i class="ny-sep">:</i>
+          <div class="ny-cell"><b id="nyM">00</b><span id="nyMl">минут</span></div>
+          <i class="ny-sep">:</i>
+          <div class="ny-cell"><b id="nyS">00</b><span id="nySl">секунд</span></div>
+        </div>
+        <div class="ny-sign">С любовью, твоя Белочка 💗</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Сделано с 💗 по экспорту Telegram · Белочка + Жена💞 · 4—31 декабря 2026
+</footer>
+
+<script>
+/* ============ ДАННЫЕ ============ */
+const DAILY = [
+["2026-12-04",87,75],["2026-12-05",231,193],["2026-12-06",105,78],["2026-12-07",450,341],
+["2026-12-08",1004,700],["2026-12-09",665,545],["2026-12-10",652,590],["2026-12-11",749,618],
+["2026-12-12",720,634],["2026-12-13",641,489],["2026-12-14",493,441],["2026-12-15",495,348],
+["2026-12-16",873,680],["2026-12-17",738,615],["2026-12-18",295,278],["2026-12-19",609,444],
+["2026-12-20",360,318],["2026-12-21",665,544],["2026-12-22",606,529],["2026-12-23",577,499],
+["2026-12-24",439,344],["2026-12-25",475,410],["2026-12-26",954,819],["2026-12-27",378,411],
+["2026-12-28",842,770],["2026-12-29",359,355],["2026-12-30",89,93],["2026-12-31",54,63]
+];
+const HOURS = [
+[70,22],[0,0],[0,0],[0,0],[0,2],[2,12],[115,144],[0,35],[75,95],[67,86],[233,201],[368,364],
+[749,625],[1176,1009],[1086,891],[796,641],[746,618],[670,506],[1100,924],[1721,1467],
+[2019,1742],[1712,1376],[1346,1037],[554,427]
+];
+const WORDS = [
+["я",2646,"soft"],["не",1581,"dim"],["ну",1066,"dim"],["а",942,"dim"],["ти",1758,"pink"],
+["мне",601,"dim"],["ты",564,"dim"],["тебя",459,"soft"],["эта",495,"dim"],["как",487,"dim"],
+["чо",430,"soft"],["всо",395,"mint"],["до",284,"gold"],["ня",823,"pink"],["ми",293,"gold"],
+["милая",255,"pink"],["люблю",292,"pink"],["харашо",286,"mint"],["муж",165,"violet"],
+["жена",162,"pink"],["тя",144,"violet"],["умница",94,"gold"],["злюсь",77,"violet"],["солнышко",36,"gold"]
+];
+
+/* ============ ХЕЛПЕРЫ ============ */
+const fmt = n => n.toLocaleString('ru-RU');
+const plural = (n,a,b,c) => { n=Math.abs(n)%100; const n1=n%10; if(n>10&&n<20) return c; if(n1>1&&n1<5) return b; if(n1===1) return a; return c; };
+const MONTH = 'декабря';
+const $ = s => document.querySelector(s);
+
+/* ============ ПОЛОСА ПРОГРЕССА ============ */
+const prog = $('#progress');
+let ticking = false;
+function updateProgress(){
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (h > 0 ? Math.min(1, scrollY / h) * 100 : 0) + '%';
+  ticking = false;
+}
+addEventListener('scroll', () => {
+  if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); }
+}, {passive:true});
+updateProgress();
+
+/* ============ СВЕЧЕНИЕ ЗА КУРСОРОМ ============ */
+const glow = $('#glow');
+if (matchMedia('(pointer:fine)').matches) {
+  addEventListener('pointermove', e => {
+    glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
+  }, {passive:true});
+}
+
+/* ============ СЕРДЕЧКИ НА ФОНЕ (спрайты + адаптивное количество) ============ */
+(function hearts(){
+  const c = $('#fx'), ctx = c.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COLORS = ['255,107,157','157,123,255','255,182,213','196,166,255'];
+  const SPR = 128, HEART_K = 1.64;
+  let parts = [], raf = 0, last = 0, resizeT = 0, dpr = 1;
+
+  // заранее рисуем 4 сердечка со свечением — в кадре только drawImage
+  const sprites = COLORS.map(col => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = SPR;
+    const g = cv.getContext('2d');
+    g.translate(SPR/2, SPR/2 + 4); g.scale(78, 78);
+    g.beginPath();
+    g.moveTo(0,.32);
+    g.bezierCurveTo(-.12,.16,-.55,-.02,-.56,-.3);
+    g.bezierCurveTo(-.57,-.6,-.2,-.66,0,-.36);
+    g.bezierCurveTo(.2,-.66,.57,-.6,.56,-.3);
+    g.bezierCurveTo(.55,-.02,.12,.16,0,.32);
+    g.closePath();
+    g.shadowColor = `rgba(${col},.65)`; g.shadowBlur = 12;
+    g.fillStyle = `rgb(${col})`; g.fill(); g.fill();
+    return cv;
+  });
+
+  function count(){ return innerWidth < 640 ? 13 : innerWidth < 1024 ? 22 : 30; }
+  function make(){
+    return {
+      x: Math.random()*innerWidth, y: Math.random()*innerHeight,
+      s: 6 + Math.random()*14, v: .25 + Math.random()*.55,
+      sway: .3 + Math.random()*1.1, ph: Math.random()*Math.PI*2,
+      rot: (Math.random()-.5)*.7, a: .1 + Math.random()*.24,
+      k: (Math.random()*sprites.length)|0
+    };
+  }
+  function rebuild(){
+    const n = count();
+    if (parts.length === n) return;
+    parts = Array.from({length: n}, make);
+  }
+  function fit(){
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const w = innerWidth, h = innerHeight;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    c.style.width = w + 'px'; c.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    rebuild();
+    parts.forEach(p => { p.x = Math.random()*w; if (p.y > h) p.y = Math.random()*h; });
+  }
+  function paint(t){
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (let i = 0; i < parts.length; i++){
+      const p = parts[i];
+      const D = p.s * HEART_K;
+      ctx.globalAlpha = p.a;
+      ctx.save();
+      ctx.translate(p.x + Math.sin(t * p.sway + p.ph) * 26, p.y);
+      ctx.rotate(p.rot + Math.sin(t * p.sway + p.ph) * .15);
+      ctx.drawImage(sprites[p.k], -D/2, -D/2, D, D);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function step(now){
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+    const t = now / 1000;
+    for (let i = 0; i < parts.length; i++){
+      const p = parts[i];
+      p.y -= p.v * dt * 60;
+      if (p.y < -40){ const np = make(); np.y = innerHeight + 30; parts[i] = np; }
+    }
+    paint(t);
+    raf = requestAnimationFrame(step);
+  }
+  fit();
+  if (reduced) { paint(0); return; }
+  addEventListener('resize', () => {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(() => { fit(); }, 160);
+  }, {passive:true});
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+    else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+  });
+  raf = requestAnimationFrame(step);
+})();
+
+/* ============ АНИМАЦИЯ ПОЯВЛЕНИЯ ============ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ============ СЧЁТЧИКИ ============ */
+const cio = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    cio.unobserve(e.target);
+    const el = e.target, to = parseFloat(el.dataset.to), dur = 1500, t0 = performance.now();
+    function tick(t){
+      const p = Math.min(1,(t-t0)/dur), k = 1 - Math.pow(1-p, 4);
+      el.textContent = fmt(Math.round(to*k));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}, {threshold:.5});
+document.querySelectorAll('.num').forEach(el => cio.observe(el));
+
+/* ============ ОБЛАКО СЛОВ ============ */
+(function cloud(){
+  const box = $('#cloud');
+  const max = Math.max(...WORDS.map(w => w[1]));
+  const min = Math.min(...WORDS.map(w => w[1]));
+  const cls = {pink:'w-pink',violet:'w-violet',mint:'w-mint',gold:'w-gold',soft:'w-soft',dim:'w-dim'};
+  WORDS.forEach(([w,n,c]) => {
+    const size = 15 + 44 * Math.pow((n - min) / (max - min), .6);
+    const s = document.createElement('span');
+    s.className = 'word ' + cls[c];
+    s.style.fontSize = size.toFixed(1) + 'px';
+    s.innerHTML = `${w}<span class="cn">${fmt(n)}</span>`;
+    s.title = `«${w}» — ${fmt(n)} ${plural(n,'раз','раза','раз')}`;
+    box.appendChild(s);
+  });
+})();
+
+/* ============ ТУЛТИПЫ ДЛЯ ГРАФИКОВ ============ */
+function attachTip(cols, wrap, tip){
+  function show(col){
+    tip.innerHTML = col.dataset.tip;
+    tip.classList.add('show');
+    const wr = wrap.getBoundingClientRect(), cr = col.getBoundingClientRect();
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = cr.left - wr.left + cr.width/2;
+    left = Math.max(tw/2 + 4, Math.min(wr.width - tw/2 - 4, left));
+    let top = cr.top - wr.top - th - 10;
+    if (top < 0) top = cr.top - wr.top + cr.height + 8;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+  let hideT;
+  cols.forEach(col => {
+    col.addEventListener('mouseenter', () => { clearTimeout(hideT); show(col); });
+    col.addEventListener('mouseleave', () => tip.classList.remove('show'));
+    col.addEventListener('touchstart', () => {
+      clearTimeout(hideT); show(col);
+      hideT = setTimeout(() => tip.classList.remove('show'), 3000);
+    }, {passive:true});
+  });
+  addEventListener('scroll', () => tip.classList.remove('show'), {passive:true});
+}
+
+/* ============ КАЛЕНДАРЬ ============ */
+(function days(){
+  const chart = $('#dayChart'), wrap = $('#dayWrap'), tip = $('#dayTip');
+  const max = Math.max(...DAILY.map(d => d[1]+d[2]));
+  DAILY.forEach(([date,b,j], i) => {
+    const tot = b + j, dnum = +date.slice(8);
+    const col = document.createElement('div');
+    col.className = 'col';
+    col.style.setProperty('--d', (i * .028) + 's');
+    col.dataset.tip =
+      `<b>${dnum} ${MONTH}</b>` +
+      `<span class="tip-total">${fmt(tot)} ${plural(tot,'сообщение','сообщения','сообщений')}</span>` +
+      `<span class="tip-row"><i style="background:#ff6b9d"></i>Белочка — ${fmt(b)}</span>` +
+      `<span class="tip-row"><i style="background:#9d7bff"></i>Жена💞 — ${fmt(j)}</span>`;
+    const opt = (i % 2 === 1) ? ' opt' : '';
+    col.innerHTML =
+      `<div class="seg b" style="--h:${(b/max*100).toFixed(2)}%"></div>` +
+      `<div class="seg j" style="--h:${(j/max*100).toFixed(2)}%"></div>` +
+      `<span class="dl${opt}">${dnum}</span>` +
+      (tot === max ? `<span class="peak" style="bottom:calc(${(tot/max*100).toFixed(2)}% + 10px)">🔥 ${fmt(tot)}</span>` : '');
+    chart.appendChild(col);
+  });
+  attachTip([...chart.children], wrap, tip);
+  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ chart.classList.add('on'); o.disconnect(); } }), {threshold:.25});
+  o.observe(chart);
+})();
+
+/* ============ ЧАСЫ ============ */
+(function hours(){
+  const chart = $('#hourChart'), wrap = $('#hourWrap'), tip = $('#hourTip');
+  const max = Math.max(...HOURS.map(h => h[0]+h[1]));
+  HOURS.forEach(([b,j], i) => {
+    const tot = b + j, hh = String(i).padStart(2,'0');
+    const col = document.createElement('div');
+    col.className = 'hcol';
+    col.style.setProperty('--d', (i * .022) + 's');
+    col.dataset.tip =
+      `<b>${hh}:00 — ${hh}:59</b>` +
+      `<span class="tip-total">${fmt(tot)} ${plural(tot,'сообщение','сообщения','сообщений')}</span>` +
+      `<span class="tip-row"><i style="background:#ff6b9d"></i>Белочка — ${fmt(b)}</span>` +
+      `<span class="tip-row"><i style="background:#9d7bff"></i>Жена💞 — ${fmt(j)}</span>`;
+    col.innerHTML =
+      `<div class="seg b" style="--h:${(b/max*100).toFixed(2)}%"></div>` +
+      `<div class="seg j" style="--h:${(j/max*100).toFixed(2)}%"></div>` +
+      `<span class="dl">${[0,3,6,9,12,15,18,21,23].includes(i) ? hh : ''}</span>` +
+      (tot === max ? `<span class="peak" style="bottom:calc(${(tot/max*100).toFixed(2)}% + 10px)">✨ ${fmt(tot)}</span>` : '');
+    chart.appendChild(col);
+  });
+  attachTip([...chart.children], wrap, tip);
+  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ chart.classList.add('on'); o.disconnect(); } }), {threshold:.25});
+  o.observe(chart);
+})();
+
+/* ============ ПОЛОСА 54/46 ============ */
+(function split(){
+  const el = $('#split');
+  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ el.classList.add('on'); o.disconnect(); } }), {threshold:.5});
+  o.observe(el);
+})();
+
+/* ============ НОВЫЙ ГОД ============ */
+(function newYear(){
+  const snow = $('#nySnow');
+  if (snow){
+    const chars = ['❄','❅','❆','✦','❄','•'];
+    for (let i = 0; i < 18; i++){
+      const f = document.createElement('i');
+      f.textContent = chars[i % chars.length];
+      f.style.left = (Math.random()*100).toFixed(1) + '%';
+      f.style.fontSize = (8 + Math.random()*12).toFixed(0) + 'px';
+      f.style.animationDuration = (7 + Math.random()*8).toFixed(1) + 's';
+      f.style.animationDelay = (-Math.random()*15).toFixed(1) + 's';
+      f.style.opacity = (.22 + Math.random()*.42).toFixed(2);
+      snow.appendChild(f);
+    }
+  }
+  const label = $('#nyLabel'), title = $('#nyTitle'), text = $('#nyText'), cap = $('#nyCap'), count = $('#nyCount');
+  if (!label || !count) return;
+  const target = new Date(2027, 0, 1, 0, 0, 0);
+  const units = {
+    d: ['#nyD', '#nyDl', ['день', 'дня', 'дней']],
+    h: ['#nyH', '#nyHl', ['час', 'часа', 'часов']],
+    m: ['#nyM', '#nyMl', ['минута', 'минуты', 'минут']],
+    s: ['#nyS', '#nySl', ['секунда', 'секунды', 'секунд']]
+  };
+  const pad = n => String(n).padStart(2, '0');
+  let timer = 0;
+  function setUnit(key, val){
+    const [vSel, lSel, forms] = units[key];
+    $(vSel).textContent = pad(val);
+    $(lSel).textContent = plural(val, forms[0], forms[1], forms[2]);
+  }
+  function celebrate(){
+    clearInterval(timer);
+    label.textContent = '🎉 Новый год наступил';
+    title.innerHTML = 'С&nbsp;Новым годом, <span class="grad-text">милая</span>!';
+    text.innerHTML = 'Пусть этот год будет ещё теплее, светлее и полнее «люблю», чем наш декабрь.';
+    cap.textContent = 'он уже здесь';
+    count.innerHTML = '<div class="ny-done">🎄 С Новым годом! 🎁</div>';
+  }
+  function tick(){
+    const diff = target - Date.now();
+    if (diff <= 0) return celebrate();
+    const sec = Math.floor(diff / 1000);
+    setUnit('d', Math.floor(sec / 86400));
+    setUnit('h', Math.floor(sec % 86400 / 3600));
+    setUnit('m', Math.floor(sec % 3600 / 60));
+    setUnit('s', sec % 60);
+  }
+  if (Date.now() >= target.getTime()) return celebrate();
+  tick(); timer = setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
